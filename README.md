@@ -42,29 +42,9 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Se aparecer erro ao ativar o venv (`running scripts is disabled`), **não precisa ativar**. Use os executáveis direto:
-
-```powershell
-.\.venv\Scripts\pip.exe install -r requirements.txt
-```
-
-Para permitir scripts no futuro (opcional, uma vez):
-
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
 ### Execução
 
-```powershell
-cd backend
-.\.venv\Scripts\uvicorn.exe app.main:app --reload
-```
-
-Alternativa com venv ativado (após ajustar a política acima):
-
-```powershell
-.\.venv\Scripts\Activate.ps1
+```bash
 uvicorn app.main:app --reload
 ```
 
@@ -86,26 +66,16 @@ Na primeira execução, o backend cria automaticamente pacientes de demonstraç�
 
 ## Frontend (Next.js + Zustand)
 
-### Instalação (Windows / PowerShell)
+### Instalação
 
-Se `npm` falhar com `running scripts is disabled`, use o `.cmd`:
-
-```powershell
+```bash
 cd frontend
-& "C:\Program Files\nodejs\npm.cmd" install
+npm install
 ```
 
 ### Execução
 
-```powershell
-cd frontend
-& "C:\Program Files\nodejs\npm.cmd" run dev
-```
-
-Alternativa após `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`:
-
-```powershell
-npm install
+```bash
 npm run dev
 ```
 
