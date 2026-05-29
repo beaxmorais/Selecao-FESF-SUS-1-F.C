@@ -2,31 +2,32 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
-from app.routes import tasks
+from app.routes import patients
+from app.seed import seed
 
 Base.metadata.create_all(bind=engine)
+seed()
 
-app = FastAPI(title="Tasks API", version="1.0.0")
+app = FastAPI(
+    title="FESF SUS — Item 01 (Pacientes)",
+    description="API simplificada de cadastro de pacientes para triagem hematológica",
+    version="1.0.0",
+)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",
-        "http://localhost:3001",
-        "http://localhost:3002",
         "http://127.0.0.1:3000",
-        "http://127.0.0.1:3001",
-        "http://127.0.0.1:3002",
     ],
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-app.include_router(tasks.router)
+app.include_router(patients.router)
 
 
-@app.get("/")
-def root():
-    return {"message": "Tasks API is running"}
+@app.get("/health")
+def health_check() -> dict[str, str]:
+    return {"status": "ok"}

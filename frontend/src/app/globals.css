@@ -12,14 +12,32 @@ body {
 }
 
 main {
-  max-width: 720px;
+  max-width: 860px;
   margin: 0 auto;
   padding: 2rem 1rem;
 }
 
+.badge {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 h1 {
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
 }
 
 .subtitle {
@@ -48,17 +66,13 @@ label {
 }
 
 input,
+select,
 textarea {
   width: 100%;
   border: 1px solid #d1d5db;
   border-radius: 8px;
   padding: 0.625rem 0.75rem;
   font: inherit;
-}
-
-textarea {
-  min-height: 80px;
-  resize: vertical;
 }
 
 button {
@@ -89,50 +103,35 @@ button:disabled {
   cursor: not-allowed;
 }
 
-.task-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.task-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.task-title {
-  font-weight: 600;
-}
-
-.task-meta {
-  font-size: 0.8125rem;
-  color: #6b7280;
-}
-
-.task-actions {
+.form-actions,
+.patient-actions {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
 
-.status {
-  display: inline-block;
-  padding: 0.125rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
+.patient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.patient-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.patient-name {
   font-weight: 600;
 }
 
-.status.done {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.status.pending {
-  background: #fef3c7;
-  color: #92400e;
+.patient-meta {
+  font-size: 0.8125rem;
+  color: #6b7280;
 }
 
 .error {
@@ -148,14 +147,4 @@ button:disabled {
   color: #6b7280;
   text-align: center;
   padding: 1rem 0;
-}
-
-.checkbox-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.checkbox-row input {
-  width: auto;
 }

@@ -2,27 +2,31 @@
 
 import { useEffect, useState } from "react";
 
-import TaskForm from "@/components/TaskForm";
-import TaskList from "@/components/TaskList";
-import { Task } from "@/services/api";
-import { useTaskStore } from "@/store/taskStore";
+import PatientForm from "@/components/PatientForm";
+import PatientList from "@/components/PatientList";
+import { Patient } from "@/services/api";
+import { usePatientStore } from "@/store/patientStore";
 
 export default function HomePage() {
-  const { fetchTasks, error } = useTaskStore();
-  const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const { fetchPatients, error } = usePatientStore();
+  const [editingPatient, setEditingPatient] = useState<Patient | null>(null);
 
   useEffect(() => {
-    fetchTasks();
-  }, [fetchTasks]);
+    fetchPatients();
+  }, [fetchPatients]);
 
   return (
     <main>
-      <h1>Gerenciador de Tarefas</h1>
+      <p className="badge">FESF SUS • Item 01</p>
+      <h1>Cadastro de Pacientes</h1>
+      <p className="subtitle">
+        Versão simplificada do sistema de triagem hematológica para comprovar o item do barema 01.
+      </p>
 
       {error && <div className="error">{error}</div>}
 
-      <TaskForm editingTask={editingTask} onCancelEdit={() => setEditingTask(null)} />
-      <TaskList onEdit={setEditingTask} />
+      <PatientForm editingPatient={editingPatient} onCancelEdit={() => setEditingPatient(null)} />
+      <PatientList onEdit={setEditingPatient} />
     </main>
   );
 }

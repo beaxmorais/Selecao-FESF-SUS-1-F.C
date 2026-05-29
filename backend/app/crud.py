@@ -1,45 +1,33 @@
 from sqlalchemy.orm import Session
 
-from app import models, schemas
+from app.models import Patient
+from app.schemas import PatientCreate, PatientUpdate
 
 
-def get_tasks(db: Session) -> list[models.Task]:
-    return db.query(models.Task).order_by(models.Task.created_at.desc()).all()
+def get_patients(db: Session, skip: int = 0, limit: int = 100) -> list[Patient]:
+    return db.query(Patient).order_by(Patient.full_name).offset(skip).limit(limit).all()
 
 
-def get_task(db: Session, task_id: int) -> models.Task | None:
-    return db.query(models.Task).filter(models.Task.id == task_id).first()
+def get_patient(db: Session, patient_id: int) -> Patient | None:
+    return db.query(Patient).filter(Patient.id == patient_id).first()
 
 
-def create_task(db: Session, task: schemas.TaskCreate) -> models.Task:
-    db_task = models.Task(**task.model_dump())
-    db.add(db_task)
+def create_patient(db: Session, patient_in: PatientCreate) -> Patient:
+    patient = Patient(**patient_in.model_dump())
+    db.add(patient)
     db.commit()
-    db.refresh(db_task)
-    return db_task
+    db.refresh(patient)
+    return patient
 
 
-def update_task(
-    db: Session, task_id: int, task: schemas.TaskUpdate
-) -> models.Task | None:
-    db_task = get_task(db, task_id)
-    if not db_task:
-        return None
-
-    update_data = task.model_dump(exclude_unset=True)
-    for field, value in update_data.items():
-        setattr(db_task, field, value)
-
+def update_patient(db: Session, patient: Patient, patient_in: PatientUpdate) -> Patient:
+    for field, value in patient_in.model_dump(exclude_unset=True).items():
+        setattr(patient, field, value)
     db.commit()
-    db.refresh(db_task)
-    return db_task
+    db.refresh(patient)
+    return patient
 
 
-def delete_task(db: Session, task_id: int) -> bool:
-    db_task = get_task(db, task_id)
-    if not db_task:
-        return False
-
-    db.delete(db_task)
+def delete_patient(db: Session, patient: Patient) -> None:
+    db.delete(patient)
     db.commit()
-    return True

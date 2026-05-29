@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Tasks Manager",
-  description: "Gerenciador de tarefas com Next.js e Zustand",
+  title: "FESF SUS — Cadastro de Pacientes",
+  description: "Item 01: FastAPI, SQLAlchemy, Next.js e Zustand",
 };
 
 export default function RootLayout({
